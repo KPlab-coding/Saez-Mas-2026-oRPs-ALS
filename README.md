@@ -1,4 +1,4 @@
-# 🧬 Provisional_ALS_Aging_Paper
+# 🧬 Provisional ALS Aging Paper
 
 > Integrative multi-model analysis of ALS and aging across cell lines, animal models, and human datasets.
 
