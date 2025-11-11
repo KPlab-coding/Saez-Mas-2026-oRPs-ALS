@@ -1,6 +1,6 @@
 # 🧬 Provisional ALS Aging Paper
 
-> Integrative multi-model analysis of ALS and aging across cell lines, animal models, and human datasets.
+> Combined analysis of newly generated and publicly available datasets to uncover shared molecular programs in ALS, aging, and ribosomopathies across multiple experimental models.
 
 ---
 
