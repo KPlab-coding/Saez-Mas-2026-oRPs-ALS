@@ -11,6 +11,5 @@
 
 ### 👩‍🦱👨‍🦱 Human Data
 
-## ✂️🧬CRISPR SCREENING
 
 
