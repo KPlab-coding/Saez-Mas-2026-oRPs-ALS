@@ -13,6 +13,6 @@
 
 | Disease Categories | Code Link |
 |-------------------|----------------|
-|  **Diamond-Blackfan anemia (DBA)** | [⬇️ DBA Analysis](https://kplab-coding.github.io/Provisional_ALS_Aging_Paper/Human-Data/DBA%20Patients/DBA_patients.html) |
-|  **Amyotrophic lateral sclerosis (ALS)** | [⬇️ ALS Analysis]() |
+|  **Diamond-Blackfan anemia (DBA)** | [DBA Analysis](https://kplab-coding.github.io/Provisional_ALS_Aging_Paper/Human-Data/DBA%20Patients/DBA_patients.html) |
+|  **Amyotrophic lateral sclerosis (ALS)** | [ALS Analysis]() |
 
