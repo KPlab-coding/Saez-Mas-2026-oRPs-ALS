@@ -11,5 +11,8 @@
 
 ### 👩‍🦱👨‍🦱 Human Data
 
-
+| Disease Categories | Code Link |
+|-------------------|----------------|
+|  **Diamond-Blackfan anemia (DBA)** | [⬇️ DBA Analysis](https://github.com/KPlab-coding/Provisional_ALS_Aging_Paper/Human Data/DBA Patients/DBA_patients.html) |
+|  **Amyotrophic lateral sclerosis (ALS)** | [⬇️ ALS Analysis]() |
 
