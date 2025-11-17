@@ -9,6 +9,11 @@
 
 ### 🪰🐟 Animal Models
 
+| Animal Model | Code Link |
+|-------------------|----------------|
+|  **Drosophila melanogaster (Fruit Fly)** | [Fruit Fly Analysis]() |
+|  **Nothobranchius furzeri (Killifish)** | [Killifish Analysis]() |
+
 ### 👩‍🦱👨‍🦱 Human Data
 
 | Disease Categories | Code Link |
