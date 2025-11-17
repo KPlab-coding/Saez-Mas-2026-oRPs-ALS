@@ -13,7 +13,7 @@
 |  **TDP43 Mutation** | []() |
 |  **hnRNPA2** | []() |
 |  **(PR)<sub>97</sub>** | []() |
-|  **BMAA** | []() |
+|  **BMAA Exposure** | []() |
 |  **MEFs RPL11<sup>lox/lox</sup>** | []() |
 
 ### 🪰🐟 Animal Models
