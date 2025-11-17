@@ -5,7 +5,16 @@
 ---
 
 ## 📊 RNA-Seq Data
+
 ### 🧫 Cell Lines
+
+| Cell Model | Code Link |
+|-------------------|----------------|
+|  **TDP43 Mutation** | []() |
+|  **hnRNPA2** | []() |
+|  **PR97** | []() |
+|  **BMAA** | []() |
+|  **MEFs** | []() |
 
 ### 🪰🐟 Animal Models
 
