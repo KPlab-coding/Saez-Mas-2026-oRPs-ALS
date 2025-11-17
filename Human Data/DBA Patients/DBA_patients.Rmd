@@ -1,0 +1,247 @@
+---
+title: "<span style='color: black;'>Diamond-Blackfan Anemia - Human Patients</span>"
+subtitle: ([GSE119954 Dataset](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE119954))  
+#author: "KPlab"
+#date: "2025"
+output:
+  html_document:
+    toc: true
+    toc_float:
+      collapsed: false
+      smooth_scroll: true
+    theme: journal
+    highlight: tango
+    code_folding: hide
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+
+#R Packages
+library(readxl)
+library(readr)
+library(edgeR)
+library(ggplot2)
+library(knitr)
+library(dplyr)
+library(ggbiplot)
+library(GSVA)
+library(writexl)
+library(ggsignif)
+library(tidyverse)
+library(kableExtra)
+```
+
+
+# Data loading
+
+```{r, echo=TRUE, message=FALSE, warning=FALSE}
+#Load Count Matrix
+CountMatrix = as.data.frame(read.table("/home/guvega/Documents/ANABEL/PAPER ALS/The Genetic Landscape of Diamond-Blackfan Anemia/GSE119954_raw_counts_GRCh38.p13_NCBI.tsv", header = TRUE, row.names = 1))
+
+#Load Metadata
+Metadata_DBA <- read_delim("~/Documents/ANABEL/PAPER ALS/The Genetic Landscape of Diamond-Blackfan Anemia/Metada_DBA.csv", 
+    delim = ";", escape_double = FALSE, trim_ws = TRUE)
+
+rownames(Metadata_DBA) = Metadata_DBA$Sample
+
+#Load Conversion Table
+Conversion_table_BioMart <- read_csv("~/Documents/Conversion_table_BioMart.csv")
+
+#### Filtering duplicated gene names ####
+#Make sure BioMart table has entrezgene_id as character
+Conversion_table_BioMart <- Conversion_table_BioMart %>%
+  mutate(entrezgene_id = as.character(entrezgene_id))
+
+CountMatrix_filtrated <- CountMatrix %>%
+  as.data.frame() %>%
+  rownames_to_column("entrezgene_id") %>%
+  
+  #Add BioMart annotation
+  inner_join(
+    Conversion_table_BioMart %>%
+      dplyr::select(entrezgene_id, hgnc_symbol),
+    by = "entrezgene_id"
+  ) %>%
+  
+  #Keep only valid HGNC symbols
+  filter(!is.na(hgnc_symbol), hgnc_symbol != "") %>%
+  
+  #Compute total expression per gene
+  mutate(TotalCounts = rowSums(across(where(is.numeric)))) %>%
+  
+  #Sort by expression and keep the most expressed entry for each gene symbol
+  arrange(desc(TotalCounts)) %>%
+  distinct(hgnc_symbol, .keep_all = TRUE) %>%
+  
+  #Remove unnecessary columns
+  dplyr::select(-entrezgene_id, -TotalCounts) %>%
+  
+  #Set HGNC symbol as rownames
+  column_to_rownames("hgnc_symbol") %>%
+  
+  #Ensure final output is a plain data.frame
+  as.data.frame()
+
+#Check Metadata
+tab <- as.data.frame(table(Metadata_DBA$Condition))
+colnames(tab) <- c("Condition", "Patients")
+
+tab %>%
+  kable(
+    col.names = c("Condition", "Patients"),
+    align     = "c",
+    booktabs  = TRUE,
+    format    = "html"
+  ) %>%
+  kable_styling(
+    font_size         = 18,
+    position          = "left",
+    full_width        = FALSE,
+    bootstrap_options = c("striped", "hover")
+  ) %>%
+  row_spec(0, bold = TRUE, color = "black") %>%      
+  row_spec(1:nrow(tab), color = "black")             
+```
+
+
+
+
+# Differential Expression Analysis
+
+```{r}
+#DGE list
+Metadata_DBA <- Metadata_DBA[match(colnames(CountMatrix_filtrated),
+                           Metadata_DBA$Sample), ]
+stopifnot(all(colnames(CountMatrix_filtrated) == Metadata_DBA$Sample))
+
+dge <- DGEList(counts=CountMatrix_filtrated, samples=Metadata_DBA) 
+
+
+#Filter low expressed genes
+keep = filterByExpr(dge)
+dge = dge[keep, , keep.lib.sizes=F]
+
+############### Normalization ######################
+# Create TMM normalization factors
+dge <- calcNormFactors(dge, method = "TMM")
+
+#Desing matrix
+Metadata_DBA$Condition = as.factor(Metadata_DBA$Condition)
+
+designMat <- model.matrix(~ 0 + Condition, data = Metadata_DBA) 
+
+#Estimate dispersion and fit GLM
+dge = estimateDisp(dge, designMat)
+fit <- glmQLFit(dge, designMat)
+
+#Build contrast matrix with limma::makeContrasts
+cont.matrix <- makeContrasts(
+  `DBA_vs_Control` = ConditionDBA - ConditionControl,
+  levels = designMat
+)
+
+#Extract results
+Control_vs_DBA <- glmQLFTest(fit, contrast = cont.matrix[,"DBA_vs_Control"])
+Control_vs_DBA_DE = Control_vs_DBA$table
+
+#Add FDR
+Control_vs_DBA_DE$FDR = p.adjust(Control_vs_DBA_DE$PValue, method="BH")
+
+#Add Gene columm
+Control_vs_DBA_DE$hgnc_symbol = rownames(Control_vs_DBA_DE)
+```
+
+
+# Differential Expression Volcano
+
+```{r}
+pvalue_threshold <- -log10(0.05) 
+
+#Define Ribosomal Genes
+RPS_genes= c("RPS7","RPS11","RPS4X","RPS9","RPS19","RPS3A","RPS15A","RPS25","RPS3","RPS8","RPS18","RPS5","RPS24","RPS17","RPS29","RPS27","RPS10","RPS16","RPS23","RPS13","RPS20","RPS6","RPS15","RPSA","RPS27L","RPS28","RPS12","RPS2","RPS21","RPS14","RPS26","RPS27A")
+
+RPL_genes = c("RPL39","RPL17","RPL13","RPL26","RPL3","RPL10A","RPL18","RPL27","RPL7A","RPL13A","RPL7","RPL6","RPL35","RPL4","RPL12","RPL8","RPL30","RPL15","RPL34","RPL18A","RPL29","RPL32","RPL14","RPL19","RPL21","RPL27A","RPL11","RPL38","RPL22","RPL10","RPL28","RPL36","RPL5","RPLP0","RPL23A","RPL9","RPL24","RPLP2","RPLP1","RPL23","RPL31","RPL35A","RPL37A","RPL36A") 
+
+#Modify Metadata_DBA with ribosomal genes
+Control_vs_DBA_DE <- Control_vs_DBA_DE %>%
+  mutate(Ribosomal = ifelse(hgnc_symbol %in% RPL_genes, "RPL", ifelse(hgnc_symbol %in% RPS_genes, "RPS", "Other"))) 
+
+Control_vs_DBA_DE <- Control_vs_DBA_DE %>%
+  mutate(Significant = ifelse(PValue < 0.05, "YES", "NO"))
+
+
+Control_vs_DBA_DE <- Control_vs_DBA_DE %>%
+  dplyr::arrange(desc(Ribosomal))
+
+
+#Define Colors
+gene_fill <- c(
+  RPL   = "#34A5BA",   
+  RPS   = "#FB7C3A",   
+  Other = "#B1B1B1"    
+)
+
+#Borders Colors
+gene_border <-c(
+  RPL   = "#1e9bb3",   
+  RPS   = "#fb6e25",   
+  Other = "darkgray"   
+)
+
+
+#Volcano Plot
+ggplot() +
+  geom_point(
+    data  = Control_vs_DBA_DE %>% filter(Significant == "YES"),
+    aes(x = logFC, y = -log10(PValue)),
+    color = "#BFBFBF", size = 0.75
+  ) +
+  geom_point(
+    data  = Control_vs_DBA_DE %>% filter(Significant == "NO"),
+    aes(x = logFC, y = -log10(PValue)),
+    color = "lightgrey", size = 0.75
+  ) +
+  #Highlight ribosomal genes
+  geom_point(
+    data   = Control_vs_DBA_DE %>% filter(Ribosomal != "Other"),
+    aes(x = logFC,
+        y = -log10(PValue),
+        fill  = Ribosomal,   
+        color = Ribosomal),  
+    shape  = 21,
+    stroke = 0.6,
+    size   = 2
+  ) +
+  
+  ## FILL
+  scale_fill_manual(
+    values = gene_fill,
+    name   = "Gene Type"
+  ) +
+  ## BORDER
+  scale_color_manual(
+    values = gene_border,
+    guide  = "none"          
+  ) +
+  scale_y_continuous(
+    breaks = seq(0, max(-log10(Control_vs_DBA_DE$PValue)), by = 2.5)
+  ) +
+  
+  labs(
+    x     = "log2FoldChange",
+    y     = "-log10(pvalue)",
+    title = "DBA Patients vs Control patients"
+  ) +
+  theme_minimal(base_size = 20) +
+  theme(
+    panel.grid.major = element_blank(),
+    panel.grid.minor = element_blank(),
+    axis.line   = element_line(color = "grey"),
+    legend.text = element_text(size = 20),
+    legend.title= element_text(size = 20)
+  ) +
+  geom_vline(xintercept = 0, color = "gray", size = 0.5) +
+  geom_hline(yintercept = pvalue_threshold, linetype = "dashed",
+             color = "gray", size = 0.5)
+```
