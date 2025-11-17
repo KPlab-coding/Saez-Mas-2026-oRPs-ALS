@@ -14,7 +14,7 @@
 |  **hnRNPA2** | []() |
 |  **(PR)<sub>97</sub>** | []() |
 |  **BMAA** | []() |
-|  **MEFs** | []() |
+|  **MEFs RPL11<sup>lox/lox</sup>** | []() |
 
 ### 🪰🐟 Animal Models
 
