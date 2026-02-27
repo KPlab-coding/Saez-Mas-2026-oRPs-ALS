@@ -13,7 +13,6 @@
 |  **TDP43 Mutation** | []() |
 |  **hnRNPA2** | []() |
 |  **(PR)<sub>97</sub>** | []() |
-|  **BMAA Exposure** | []() |
 |  **MEFs RPL11<sup>lox/lox</sup>** | []() |
 
 ### 🪰🐟 Animal Models
@@ -22,6 +21,7 @@
 |-------------------|----------------|
 |  **Drosophila melanogaster (Fruit Fly)** | [Fruit Fly Analysis]() |
 |  **Nothobranchius furzeri (Killifish)** | [Killifish Analysis]() |
+|  **Macaca mulatta (Rhesus macaque)** | [Macaque Analysis]() |
 
 ### 👩‍🦱👨‍🦱 Human Data
 
@@ -29,4 +29,6 @@
 |-------------------|----------------|
 |  **Diamond-Blackfan anemia (DBA)** | [DBA Analysis](https://kplab-coding.github.io/Provisional_ALS_Aging_Paper/Human-Data/DBA%20Patients/DBA_patients.html) |
 |  **Amyotrophic lateral sclerosis (ALS)** | [ALS Analysis]() |
+|  **GTEX** | [GTEX Analysis]() |
+
 
