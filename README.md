@@ -28,7 +28,8 @@
 | Disease Categories | Code Link |
 |-------------------|----------------|
 |  **Diamond-Blackfan anemia (DBA)** | [DBA Analysis](https://kplab-coding.github.io/Provisional_ALS_Aging_Paper/Human-Data/DBA%20Patients/DBA_patients.html) |
-|  **Amyotrophic lateral sclerosis (ALS)** | [ALS Analysis]() |
+|  **Amyotrophic lateral sclerosis (ALS, NYGC)** | [ALS Analysis]() |
+|  **Amyotrophic lateral sclerosis (ALS, Validation set)** | [ALS Analysis]() |
 |  **Healthy human brain tissues (GTEX DATA PORTAL)** | [GTEX Analysis]() |
 
 
