@@ -15,7 +15,7 @@
 |  **(PR)<sub>97</sub>** | []() |
 |  **MEFs RPL11<sup>lox/lox</sup>** | []() |
 
-### 🪰🐟 Animal Models
+### 🪰🐟🐒 Animal Models
 
 | Animal Model | Code Link |
 |-------------------|----------------|
