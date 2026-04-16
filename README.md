@@ -15,13 +15,6 @@
 |  **Human (PR)<sub>97</sub> Mutation** | [View Analysis]() |
 |  **Mouse MEFs RPL11<sup>lox/lox</sup>** | [View Analysis]() |
 
-### 🪰🐟🐒 Animal Models
-
-| Animal Model | Code Link |
-|-------------------|----------------|
-|  **Drosophila melanogaster (Fruit Fly)** | [View Analysis]() |
-|  **Nothobranchius furzeri (Killifish)** | [View Analysis]() |
-|  **Macaca mulatta (Rhesus macaque)** | [View Analysis]() |
 
 ### 👩‍🦱👨‍🦱 Human Data
 
@@ -31,6 +24,4 @@
 |  **Amyotrophic Lateral Sclerosis (ALS - NYGC)** | [View Analysis]() |
 |  **Amyotrophic Lateral Sclerosis (ALS - Blood)** | [View Analysis]() |
 |  **Amyotrophic Lateral Sclerosis (ALS - Spinal Cord Validation)** | [View Analysis]() |
-|  **Healthy Human Brain Tissue (GTEx Portal)** | [View Analysis]() |
-
 
