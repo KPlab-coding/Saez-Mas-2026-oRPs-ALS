@@ -1,6 +1,6 @@
 # Provisional ALS Aging Paper
 
-> Analysis of newly generated and publicly available datasets to uncover shared molecular programs in ALS, aging and ribosomopathies across multiple experimental models.
+> Analysis of newly generated and publicly available datasets to uncover shared molecular programs in ALS and ribosomopathies across multiple experimental models.
 
 ---
 
