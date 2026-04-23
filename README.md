@@ -74,8 +74,6 @@
     <tr>
       <td><strong>Human (PR)<sub>97</sub> Mutation</strong> (U2OS)</td>
     </tr>
-    <tr>
-      <td><strong>Human BMAA-Treated</strong> (U2OS)</td>
     </tr>
   </tbody>
 </table>
