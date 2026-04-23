@@ -47,7 +47,8 @@
 |  **Amyotrophic Lateral Sclerosis (ALS - Blood)** | [View Analysis]() |
 |  **Amyotrophic Lateral Sclerosis (ALS - Spinal Cord Validation)** | [View Analysis]() |
 
-
+<br>
+<br>
 
 ## ⚗️ Proteomics Data
 
