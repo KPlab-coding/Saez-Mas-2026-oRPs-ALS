@@ -47,3 +47,34 @@
 |  **Amyotrophic Lateral Sclerosis (ALS - Blood)** | [View Analysis]() |
 |  **Amyotrophic Lateral Sclerosis (ALS - Spinal Cord Validation)** | [View Analysis]() |
 
+
+
+## ⚗️ Proteomics Data
+
+### 🧫 Cell Lines
+
+<table>
+  <thead>
+    <tr>
+      <th>Cell Model</th>
+      <th>Code Link</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Human TDP43 Mutation</strong> (U2OS)</td>
+      <td rowspan="4" style="text-align:center; vertical-align:middle;">
+        <a href="">View Analysis</a>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Human hnRNPA2 Mutation</strong> (U2OS)</td>
+    </tr>
+    <tr>
+      <td><strong>Human (PR)<sub>97</sub> Mutation</strong> (U2OS)</td>
+    </tr>
+    <tr>
+      <td><strong>Human BMAA-Treated</strong> (U2OS)</td>
+    </tr>
+  </tbody>
+</table>
