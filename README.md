@@ -8,12 +8,31 @@
 
 ### 🧫 Cell Lines
 
-| Cell Model | Code Link |
-|-------------------|----------------|
-|  **Human TDP43 Mutation** | [View Analysis]() |
-|  **Human hnRNPA2 Mutation** | [View Analysis]() |
-|  **Human (PR)<sub>97</sub> Mutation** | [View Analysis]() |
-|  **Mouse MEFs RPL11<sup>lox/lox</sup>** | [View Analysis]() |
+<table>
+  <thead>
+    <tr>
+      <th>Cell Model</th>
+      <th>Code Link</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Human TDP43 Mutation</strong></td>
+      <td rowspan="4" style="text-align:center; vertical-align:middle;">
+        <a href="">View Analysis</a>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Human hnRNPA2 Mutation</strong></td>
+    </tr>
+    <tr>
+      <td><strong>Human (PR)<sub>97</sub> Mutation</strong></td>
+    </tr>
+    <tr>
+      <td><strong>Mouse MEFs RPL11<sup>lox/lox</sup></strong></td>
+    </tr>
+  </tbody>
+</table>
 
 
 ### 👩‍🦱👨‍🦱 Human Data
