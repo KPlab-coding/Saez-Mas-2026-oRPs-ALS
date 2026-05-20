@@ -1,4 +1,4 @@
-# Provisional ALS Aging Paper
+# The accumulation of orphan ribosomal proteins is a hallmark of ALS
 
 > Analysis of newly generated and publicly available datasets to uncover shared molecular programs in ALS and ribosomopathies across multiple experimental models.
 
