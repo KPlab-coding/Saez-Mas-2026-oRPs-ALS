@@ -1,7 +1,7 @@
 ## System requirements and installation
 
 ### Hardware requirements
-This pipeline requires a standard computer with enough RAM to support the in-memory operations associated with bulk RNA-seq data analysis. 
+These pipelines require a standard computer with enough RAM to support the in-memory operations associated with bulk RNA-seq data analysis. 
 
 **Tested environment:** The pipeline and scripts have been successfully built and tested on a CentOS Linux server equipped with an Intel(R) Xeon(R) W-2295 CPU @ 3.00GHz (36 cores) and 503 GiB of RAM.
 
