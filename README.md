@@ -82,4 +82,4 @@
 
 ## Reference
 
-DOI: X
+DOI: [bioRxiv manuscript](https://doi.org/10.64898/2026.05.18.725994)
