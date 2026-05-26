@@ -83,3 +83,13 @@
 ## 📄 Reference
 
 [![DOI](https://img.shields.io/badge/DOI-10.64898%2F2026.05.18.725994-blue?style=flat-square&logo=doi)](https://doi.org/10.64898/2026.05.18.725994)
+
+[![bioRxiv](https://img.shields.io/badge/bioRxiv-2026.05.18.725994-b31b1b?style=flat-square&logo=biorxiv)](https://doi.org/10.64898/2026.05.18.725994)
+
+
+[![bioRxiv](https://img.shields.io/badge/bioRxiv-2026.05.18.725994-b31b1b?style=flat-square&logo=biorxiv)](https://doi.org/10.64898/2026.05.18.725994)
+[![DOI](https://img.shields.io/badge/DOI-10.64898%2F2026.05.18.725994-blue?style=flat-square)](https://doi.org/10.64898/2026.05.18.725994)
+
+> **Your Title Here**  
+> Author A, ..., Guillermo de la Vega Barranco  
+> *bioRxiv* 2026. DOI: [10.64898/2026.05.18.725994](https://doi.org/10.64898/2026.05.18.725994)
