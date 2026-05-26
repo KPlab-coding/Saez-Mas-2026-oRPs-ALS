@@ -8,7 +8,7 @@
 
 ### 👩‍🦱👨‍🦱 Human data
 
-**Amyotrophic Lateral Sclerosis (ALS) cohort**
+**Amyotrophic Lateral Sclerosis (ALS)**
 
 <table style="width: 100%; margin-bottom: 20px;">
   <thead>
