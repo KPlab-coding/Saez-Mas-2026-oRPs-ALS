@@ -37,7 +37,7 @@
 
 <br>
 
-**Ribosomopathies**
+**Ribosomopathy**
 | Dataset / Pathology | Code link |
 |-------------------|----------------|
 |  **Diamond-Blackfan Anemia (DBA)** | [View Analysis](https://kplab-coding.github.io/Provisional_ALS_Aging_Paper/Human-Data/DBA%20Patients/DBA_patients.html) |
