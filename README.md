@@ -4,75 +4,84 @@
 
 ---
 
-## 📊 RNA-Seq Data
+## 📊 RNA-Seq data
 
-### 🧫 Cell Lines
+### 👩‍🦱👨‍🦱 Human data
 
-<table>
+**Amyotrophic Lateral Sclerosis (ALS) cohort**
+
+<table style="width: 100%; margin-bottom: 20px;">
   <thead>
     <tr>
-      <th>Cell Model</th>
-      <th>Code Link</th>
+      <th>Dataset / Tissue</th>
+      <th>Analysis Focus</th>
+      <th style="text-align:center;">Code Link</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><strong>Human TDP43 Mutation</strong> (U2OS)</td>
-      <td rowspan="5" style="text-align:center; vertical-align:middle;">
-        <a href="">View Analysis</a>
-      </td>
+      <td rowspan="3" style="vertical-align:middle;"><strong>NYGC ALS Consortium</strong></td>
+      <td>1. Covariable selection</td>
+      <td style="text-align:center;"><a href="#">View Analysis</a></td>
     </tr>
     <tr>
-      <td><strong>Human hnRNPA2 Mutation</strong> (U2OS)</td>
+      <td>2. Ribosome biogenesis analysis</td>
+      <td style="text-align:center;"><a href="#">View Analysis</a></td>
     </tr>
     <tr>
-      <td><strong>Human (PR)<sub>97</sub> Mutation</strong> (U2OS)</td>
-    </tr>
-    <tr>
-      <td><strong>Human BMAA-Treated</strong> (U2OS)</td>
-    </tr>
-    <tr>
-      <td><strong>Mouse MEFs RPL11<sup>lox/lox</sup></strong></td>
+      <td>3. ALS transcriptomic signature</td>
+      <td style="text-align:center;"><a href="#">View Analysis</a></td>
     </tr>
   </tbody>
 </table>
 
+<br>
 
-### 👩‍🦱👨‍🦱 Human Data
-
-| Dataset / Pathology | Code Link |
+**Ribosomopathies**
+| Dataset / Pathology | Code link |
 |-------------------|----------------|
 |  **Diamond-Blackfan Anemia (DBA)** | [View Analysis](https://kplab-coding.github.io/Provisional_ALS_Aging_Paper/Human-Data/DBA%20Patients/DBA_patients.html) |
-|  **Amyotrophic Lateral Sclerosis (ALS - NYGC)** | [View Analysis]() |
-|  **Amyotrophic Lateral Sclerosis (ALS - Blood)** | [View Analysis]() |
-|  **Amyotrophic Lateral Sclerosis (ALS - Spinal Cord Validation)** | [View Analysis]() |
 
 <br>
 
-## ⚗️ Proteomics Data
+### 🧫 Cell models
 
-### 🧫 Cell Lines
+| Cell model | Experimental condition | Code link |
+|:---|:---|:---:|
+| **Human U2OS** | BMAA-treated | [View Analysis](#) |
+| **Mouse MEFs** | Rpl11<sup>lox/lox</sup> | [View Analysis](#) |
+
+<br>
+
+---
+
+## ⚗️ Proteomics data
+
+### 🧫 Cell lines
 
 <table>
   <thead>
     <tr>
-      <th>Cell Model</th>
-      <th>Code Link</th>
+      <th>Cell model</th>
+      <th>Analysis focus</th>
+      <th>Code link</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><strong>Human TDP43 Mutation</strong> (U2OS)</td>
-      <td rowspan="4" style="text-align:center; vertical-align:middle;">
-        <a href="">View Analysis</a>
+      <td><strong>TDP43 mutation</strong> (U2OS)</td>
+      <td rowspan="3" style="text-align:center; vertical-align:middle;">
+        Pathways from ALS-related mutations
+      </td>
+      <td rowspan="3" style="text-align:center; vertical-align:middle;">
+        <a href="#">View Analysis</a>
       </td>
     </tr>
     <tr>
-      <td><strong>Human hnRNPA2 Mutation</strong> (U2OS)</td>
+      <td><strong>hnRNPA2 mutation</strong> (U2OS)</td>
     </tr>
     <tr>
-      <td><strong>Human (PR)<sub>97</sub> Mutation</strong> (U2OS)</td>
-    </tr>
+      <td><strong>(PR)<sub>97</sub> mutation</strong> (U2OS)</td>
     </tr>
   </tbody>
 </table>
@@ -80,8 +89,10 @@
 ---
 <br>
 
+
 ## 📄 Reference
 
 > **The accumulation of orphan ribosomal proteins is a hallmark of ALS**  
 > Anabel Sáez-Mas, Guillermo de la Vega-Barranco, Amin El-Manchoud, Iván Ventoso, Sara Rodrigo, Vanesa Lafarga, Oscar Fernández-Capetillo  
 > *bioRxiv* 2026. [![bioRxiv](https://img.shields.io/badge/bioRxiv-2026.05.18.725994-b31b1b?style=flat-square&logo=biorxiv)](https://doi.org/10.64898/2026.05.18.725994)
+
