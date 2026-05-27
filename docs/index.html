@@ -56,16 +56,17 @@
 
     h1 {
       margin: 18px 0 20px;
-      max-width: 14ch;
+      max-width: 18ch;
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(2.4rem, 5vw, 4.9rem);
+      font-size: clamp(2.8rem, 5vw, 5.2rem);
       line-height: 1.02;
       letter-spacing: -0.03em;
+      text-wrap: balance;
     }
 
     .authors {
       margin: 0;
-      max-width: 900px;
+      max-width: 950px;
       font-size: 1.05rem;
       line-height: 1.7;
       color: var(--muted);
@@ -108,7 +109,17 @@
       color: var(--text);
     }
 
-    .abstract {
+    .reference a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .reference a:hover {
+      text-decoration: underline;
+    }
+
+    .summary-text {
       font-size: 1rem;
       line-height: 1.8;
       color: var(--muted);
@@ -122,6 +133,7 @@
       margin-top: 16px;
     }
 
+    .meta a,
     .meta span {
       padding: 9px 12px;
       border-radius: 999px;
@@ -129,6 +141,14 @@
       border: 1px solid var(--line);
       color: var(--muted);
       font-size: 0.92rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .meta a:hover {
+      border-color: #c9b9aa;
+      color: var(--accent);
+      transform: translateY(-1px);
     }
 
     main {
@@ -148,13 +168,6 @@
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.8rem, 3vw, 2.6rem);
       letter-spacing: -0.02em;
-    }
-
-    .section-head p {
-      margin: 0;
-      color: var(--muted);
-      max-width: 580px;
-      line-height: 1.7;
     }
 
     .cards {
@@ -237,9 +250,7 @@
     }
 
     footer {
-      padding: 0 0 48px;
-      color: var(--muted);
-      font-size: 0.95rem;
+      padding: 0 0 24px;
     }
 
     @media (max-width: 860px) {
@@ -251,8 +262,8 @@
         display: block;
       }
 
-      .section-head p {
-        margin-top: 10px;
+      h1 {
+        max-width: none;
       }
     }
   </style>
@@ -274,22 +285,19 @@
             <strong>The accumulation of orphan ribosomal proteins is a hallmark of ALS</strong>
             Anabel Sáez-Mas, Guillermo de la Vega-Barranco, Amin El-Manchoud, Iván Ventoso,
             Sara Rodrigo, Vanesa Lafarga, Oscar Fernández-Capetillo<br>
-            bioRxiv 2026.
+            <a href="https://www.biorxiv.org/" target="_blank" rel="noopener noreferrer">bioRxiv 2026</a>
           </div>
 
           <div class="meta">
-            <span>Project page</span>
-            <span>Interactive analyses</span>
-            <span>GitHub Pages</span>
+            <a href="https://www.biorxiv.org/" target="_blank" rel="noopener noreferrer">Paper link</a>
+            <a href="https://github.com/KPlab-coding/Saez-Mas-2026-oRPs-ALS" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </section>
 
         <section class="panel">
           <h2>Summary</h2>
-          <p class="abstract">
-            This portal gathers interactive analysis outputs associated with the study,
-            providing direct access to browsable HTML reports across proteomics and
-            transcriptomic datasets related to ALS-associated perturbations.
+          <p class="summary-text">
+            Analysis of newly generated and publicly available datasets to uncover shared molecular programs in ALS and ribosomopathies across multiple experimental models.
           </p>
         </section>
       </div>
@@ -298,10 +306,6 @@
     <main>
       <div class="section-head">
         <h3>Interactive analyses</h3>
-        <p>
-          Explore each report as a standalone HTML page. Add one card per dataset,
-          model, or analytical module included in the study.
-        </p>
       </div>
 
       <div class="cards">
@@ -309,8 +313,7 @@
           <span class="badge">Proteomics</span>
           <h4>U2OS ALS mutations</h4>
           <p>
-            Proteomics analysis of ALS-related perturbations in the U2OS cellular model,
-            including interactive visualization and pathway-level exploration.
+            Proteomics analysis of ALS-related perturbations in the U2OS cellular model, including interactive visualization and pathway-level exploration.
           </p>
           <div class="card-meta">
             <span>Cell model: U2OS</span>
@@ -321,9 +324,7 @@
       </div>
     </main>
 
-    <footer>
-      Saez-Mas et al. · Project page for interactive supplementary analyses
-    </footer>
+    <footer></footer>
   </div>
 </body>
 </html>
