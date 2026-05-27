@@ -1,0 +1,153 @@
+---
+title: "BMAA Toxin"
+output:
+  html_document:
+    toc: true
+    toc_float:
+      collapsed: false
+      smooth_scroll: true
+    theme: journal
+    highlight: tango
+    code_folding: hide
+---
+<style>
+/* Base document styling */
+body {
+  font-family: 'Aptos', 'Arial', sans-serif !important;
+}
+
+h1.title {
+  font-size: 42px !important;
+  color: black !important;
+  font-weight: bold;
+  padding-bottom: 15px;
+  margin-bottom: 30px;
+  border-bottom: 3px solid #2980B9; 
+}
+
+h1 {
+  font-size: 28px !important;
+  color: black;
+  font-weight: bold;
+  margin-top: 40px;
+  padding-bottom: 8px;  
+  border-bottom: 2px solid #2980B9; 
+}
+
+/* General TOC container settings */
+#TOC {
+  font-size: 16px !important;   
+  font-weight: bold !important;
+}
+
+/* Base style for all TOC items to remove default borders if necessary */
+#TOC .list-group-item {
+  color: black !important;
+  padding: 5px 10px !important; 
+}
+
+/* Level 1: Main Headers (#) */
+.tocify-header > .tocify-item {
+  font-size: 14px !important;
+  font-weight: bold !important;
+  padding-left: 10px !important;
+}
+
+/* Level 2: Subheaders (##) */
+.tocify-subheader > .tocify-item {
+  font-size: 13px !important;
+  font-weight: normal !important;
+  padding-left: 20px !important;
+}
+
+/* Level 3: Sub-subheaders (###) */
+.tocify-subheader > .tocify-subheader > .tocify-item {
+  font-size: 12px !important;
+  font-weight: normal !important;
+  color: #555555 !important;
+  padding-left: 35px !important; 
+}
+
+/* Active item state settings */
+#TOC .list-group-item.active,
+#TOC .list-group-item.active:hover,
+#TOC .list-group-item.active:focus {
+  background-color: #2980B9 !important;
+  border-color: #2980B9 !important;
+  color: white !important;
+}
+
+/* Inherit white color for sub-levels when they are active */
+.tocify-subheader > .tocify-subheader > .tocify-item.active {
+  color: white !important;
+}
+
+a {
+  color: #2980B9;
+}
+</style>
+
+**Overview**  
+
+This document presents a pathway enrichment analysis of bulk RNA-seq data from U2OS cell line in response to BMAA toxin exposure.
+
+The following pipeline automatically loads the dataset, ranks the biological pathways based on their Normalized Enrichment Score (NES), and extracts the top 10 most significantly enriched pathways. 
+
+# Data loading
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+#R Packages
+library(readxl)
+library(tidyverse) 
+
+dir = "/home/guvega/Documents/ANABEL/PAPER ALS/RNAseq_MEFs_HumanCellLines/"
+```
+
+
+```{r, echo=TRUE, message=FALSE, warning=FALSE}
+#Read multi-sheet excel file into a list
+excel_path = paste0(dir, "Pathways_BMAA_24h.xlsx")
+
+Pathways_BMAA_24h = excel_path %>%
+  excel_sheets() %>% 
+  purrr::set_names() %>% 
+  map(~ read_excel(path = excel_path, sheet = .x))
+
+GO_BP = Pathways_BMAA_24h$C5_BP
+```
+
+
+# Pathway plot
+
+```{r}
+#Extracting top 10 pathways
+top10_bp = GO_BP %>% 
+  as_tibble() %>% 
+  filter(NES > 0) %>% 
+  arrange(desc(NES)) %>% 
+  head(10) %>% 
+  mutate(
+    pathway = gsub("GOBP_", "", pathway),
+    pathway = gsub("_", " ", pathway),
+    pathway = stringr::str_to_sentence(pathway)
+  )
+
+#Plot
+pathway_theme = theme_minimal(base_size = 16) + 
+  theme(
+    plot.title = element_text(size = 18, face = "bold", margin = ggplot2::margin(b = 20)),
+    axis.title = element_text(size = 12, face = "bold", color = "black"),
+    axis.text = element_text(size = 12, color = "black"),
+    axis.text.y = element_text(size = 14, face = "bold", color = "black"),
+    panel.grid.minor = element_blank(),
+    panel.grid.major.y = element_blank(),
+    axis.line.x = element_line(color = "grey")
+  )
+
+plot_bp = ggplot(top10_bp, aes(x = NES, y = reorder(pathway, NES))) +
+  geom_bar(stat = "identity", fill = "#9ECAE1", color = "black", width = 0.75) +
+  labs(title = "GO: BP", subtitle = "BMAA vs CTL", x = "Normalized Enrichment Score (NES)", y = "") + 
+  pathway_theme
+
+plot_bp
+```
