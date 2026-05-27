@@ -74,7 +74,7 @@
         Pathways from ALS-related mutations
       </td>
       <td rowspan="3" style="text-align:center; vertical-align:middle;">
-        <a href="#">View Analysis</a>
+        <a href="https://github.com/KPlab-coding/Saez-Mas-2026-oRPs-ALS/tree/main/Proteomics/Proteomics_U2OS_ALS_Mut.html">View Analysis</a>
       </td>
     </tr>
     <tr>
