@@ -1,0 +1,246 @@
+---
+title: "Diamond-Blackfan Anemia - Human patients"
+subtitle: ([GSE119954 Dataset](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE119954))  
+output:
+  html_document:
+    toc: true
+    toc_float:
+      collapsed: false
+      smooth_scroll: true
+    theme: journal
+    highlight: tango
+    code_folding: hide
+---
+<style>
+/* Base document styling */
+body {
+  font-family: 'Aptos', 'Arial', sans-serif !important;
+}
+
+h1.title {
+  font-size: 42px !important;
+  color: black !important;
+  font-weight: bold;
+  padding-bottom: 15px;
+  margin-bottom: 30px;
+  border-bottom: 3px solid #2980B9; 
+}
+
+h1 {
+  font-size: 28px !important;
+  color: black;
+  font-weight: bold;
+  margin-top: 40px;
+  padding-bottom: 8px;  
+  border-bottom: 2px solid #2980B9; 
+}
+
+/* General TOC container settings */
+#TOC {
+  font-size: 16px !important;   
+  font-weight: bold !important;
+}
+
+/* Base style for all TOC items to remove default borders if necessary */
+#TOC .list-group-item {
+  color: black !important;
+  padding: 5px 10px !important; 
+}
+
+/* Level 1: Main Headers (#) */
+.tocify-header > .tocify-item {
+  font-size: 14px !important;
+  font-weight: bold !important;
+  padding-left: 10px !important;
+}
+
+/* Level 2: Subheaders (##) */
+.tocify-subheader > .tocify-item {
+  font-size: 13px !important;
+  font-weight: normal !important;
+  padding-left: 20px !important;
+}
+
+/* Level 3: Sub-subheaders (###) */
+.tocify-subheader > .tocify-subheader > .tocify-item {
+  font-size: 12px !important;
+  font-weight: normal !important;
+  color: #555555 !important;
+  padding-left: 35px !important; 
+}
+
+/* Active item state settings */
+#TOC .list-group-item.active,
+#TOC .list-group-item.active:hover,
+#TOC .list-group-item.active:focus {
+  background-color: #2980B9 !important;
+  border-color: #2980B9 !important;
+  color: white !important;
+}
+
+/* Inherit white color for sub-levels when they are active */
+.tocify-subheader > .tocify-subheader > .tocify-item.active {
+  color: white !important;
+}
+
+a {
+  color: #2980B9;
+}
+</style>
+
+**Overview**  
+
+This document analyzes RNA-Seq data from lymphoblastoid cell lines (LCLs) derived from Diamond-Blackfan Anemia (DBA) patients and healthy controls (GSE119954 dataset).
+
+The following pipeline loads the raw count matrix, performs differential expression analysis, using the edgeR GLM framework, to identify transcriptomic alterations between DBA patients and controls, and specifically highlights the contribution of large (RPL) and small (RPS) ribosomal subunit genes.
+
+
+# Data loading
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+
+#R Packages
+library(readxl)
+library(readr)
+library(edgeR)
+library(ggplot2)
+library(knitr)
+library(dplyr)
+library(ggbiplot)
+library(GSVA)
+library(writexl)
+library(ggsignif)
+library(tidyverse)
+library(kableExtra)
+
+dba_dir = "/home/guvega/Documents/ANABEL/PAPER ALS/The Genetic Landscape of Diamond-Blackfan Anemia/"
+main_dir = "/home/guvega/Documents/"
+```
+
+```{r, echo=TRUE, message=FALSE, warning=FALSE}
+#Load DBA data
+CountMatrix = read.table(paste0(dba_dir, "GSE119954_raw_counts_GRCh38.p13_NCBI.tsv"), header = TRUE, row.names = 1)
+
+Metadata_DBA = read_delim(paste0(dba_dir, "Metada_DBA.csv"), delim = ";", trim_ws = TRUE, show_col_types = FALSE) %>% 
+  column_to_rownames("Sample")
+
+Conversion_table_BioMart = read_csv(paste0(main_dir, "Conversion_table_BioMart.csv"), show_col_types = FALSE) %>% 
+  mutate(entrezgene_id = as.character(entrezgene_id))
+
+#Filter and map gene na,es
+CountMatrix_filtrated = CountMatrix %>%
+  rownames_to_column("entrezgene_id") %>%
+  inner_join(dplyr::select(Conversion_table_BioMart, entrezgene_id, hgnc_symbol), by = "entrezgene_id") %>%
+  filter(!is.na(hgnc_symbol), hgnc_symbol != "") %>%
+  mutate(TotalCounts = rowSums(across(where(is.numeric)))) %>%
+  arrange(desc(TotalCounts)) %>%
+  distinct(hgnc_symbol, .keep_all = TRUE) %>%
+  dplyr::select(-entrezgene_id, -TotalCounts) %>%
+  column_to_rownames("hgnc_symbol")
+
+#Metadata
+Metadata_DBA %>%
+  dplyr::count(Condition, name = "Patients") %>% 
+  kable(align = "c", booktabs = TRUE, format = "html") %>%
+  kable_styling(font_size = 18, position = "left", full_width = FALSE, bootstrap_options = c("striped", "hover")) %>%
+  row_spec(0, bold = TRUE, color = "black") %>%      
+  row_spec(1:length(unique(Metadata_DBA$Condition)), color = "black")
+```
+
+
+
+# DE Analysis
+
+```{r}
+#Align metadata with count matrix 
+Metadata_DBA$Sample = rownames(Metadata_DBA)
+Metadata_DBA = Metadata_DBA[match(colnames(CountMatrix_filtrated), Metadata_DBA$Sample), ]
+stopifnot(all(colnames(CountMatrix_filtrated) == Metadata_DBA$Sample))
+
+#Create DGEList 
+dge = DGEList(counts = CountMatrix_filtrated, samples = Metadata_DBA)
+dge = dge[filterByExpr(dge), , keep.lib.sizes = FALSE]
+
+#Normalization
+# TMM Normalization
+dge = calcNormFactors(dge, method = "TMM")
+
+#Design matrix
+Metadata_DBA$Condition = as.factor(Metadata_DBA$Condition)
+designMat = model.matrix(~ 0 + Condition, data = Metadata_DBA)
+
+#Estimate dispersion and fit model
+dge = estimateDisp(dge, designMat)
+fit = glmQLFit(dge, designMat)
+
+#Define contrast
+cont.matrix = makeContrasts(
+  DBA_vs_Control = ConditionDBA - ConditionControl,
+  levels = designMat
+)
+
+#Statistical testing
+DBA_vs_Control_DE = glmQLFTest(fit, contrast = cont.matrix[, "DBA_vs_Control"])$table %>%
+  mutate(
+    FDR = p.adjust(PValue, method = "BH"),
+    hgnc_symbol = rownames(.)
+  )
+```
+
+
+# Volcano plot
+
+```{r}
+#Prepare data
+p_threshold = -log10(0.05)
+
+#Ribosomal gene sets
+rps_list = c("RPS7","RPS11","RPS4X","RPS9","RPS19","RPS3A","RPS15A","RPS25",
+              "RPS3","RPS8","RPS18","RPS5","RPS24","RPS17","RPS29","RPS27",
+              "RPS10","RPS16","RPS23","RPS13","RPS20","RPS6","RPS15","RPSA",
+              "RPS27L","RPS28","RPS12","RPS2","RPS21","RPS14","RPS26","RPS27A")
+
+rpl_list = c("RPL39","RPL17","RPL13","RPL26","RPL3","RPL10A","RPL18","RPL27",
+              "RPL7A","RPL13A","RPL7","RPL6","RPL35","RPL4","RPL12","RPL8",
+              "RPL30","RPL15","RPL34","RPL18A","RPL29","RPL32","RPL14","RPL19",
+              "RPL21","RPL27A","RPL11","RPL38","RPL22","RPL10","RPL28","RPL36",
+              "RPL5","RPLP0","RPL23A","RPL9","RPL24","RPLP2","RPLP1","RPL23",
+              "RPL31","RPL35A","RPL37A","RPL36A")
+
+plot_df = DBA_vs_Control_DE %>%
+  mutate(
+    Ribosomal = case_when(
+      hgnc_symbol %in% rpl_list ~ "RPL",
+      hgnc_symbol %in% rps_list ~ "RPS",
+      TRUE ~ "Other"
+    ),
+    Significant = ifelse(PValue < 0.05, "YES", "NO")
+  ) %>%
+  arrange(desc(Ribosomal))
+
+gene_colors = c(RPL = "#34A5BA", RPS = "#FB7C3A", Other = "#B1B1B1")
+border_colors = c(RPL = "#1e9bb3", RPS = "#fb6e25", Other = "darkgray")
+
+#Volcano plot
+ggplot(plot_df, aes(x = logFC, y = -log10(PValue))) +
+  geom_point(data = filter(plot_df, Significant == "YES" & Ribosomal == "Other"),
+             color = "#BFBFBF", size = 0.75) +
+  geom_point(data = filter(plot_df, Significant == "NO" & Ribosomal == "Other"),
+             color = "lightgrey", size = 0.75) +
+  geom_point(data = filter(plot_df, Ribosomal != "Other"),
+             aes(fill = Ribosomal, color = Ribosomal),
+             shape = 21, stroke = 0.6, size = 2) +
+
+  scale_fill_manual(values = gene_colors, name = "Gene Type") +
+  scale_color_manual(values = border_colors, guide = "none") +
+  scale_y_continuous(breaks = seq(0, max(-log10(plot_df$PValue), na.rm = TRUE), by = 2.5)) +
+  geom_vline(xintercept = 0, color = "gray", size = 0.5) +
+  geom_hline(yintercept = p_threshold, linetype = "dashed", color = "gray", size = 0.5) +
+  labs(x = "log2FoldChange", y = "-log10(pvalue)", title = "DBA Patients vs Control") +
+  theme_minimal(base_size = 20) +
+  theme(
+    panel.grid = element_blank(),
+    axis.line = element_line(color = "grey"),
+    legend.position = "right"
+  )
+```
