@@ -1,0 +1,252 @@
+---
+title: "Proteomics — U2OS cell lines — ALS Mutations"
+output:
+  html_document:
+    toc: true
+    toc_float:
+      collapsed: false
+      smooth_scroll: true
+    theme: journal
+    highlight: tango
+    code_folding: hide
+---
+<style>
+/* Base document styling */
+body {
+  font-family: 'Aptos', 'Arial', sans-serif !important;
+}
+
+h1.title {
+  font-size: 42px !important;
+  color: black !important;
+  font-weight: bold;
+  padding-bottom: 15px;
+  margin-bottom: 30px;
+  border-bottom: 3px solid #2980B9; 
+}
+
+h1 {
+  font-size: 28px !important;
+  color: black;
+  font-weight: bold;
+  margin-top: 40px;
+  padding-bottom: 8px;  
+  border-bottom: 2px solid #2980B9; 
+}
+
+/* General TOC container settings */
+#TOC {
+  font-size: 16px !important;   
+  font-weight: bold !important;
+}
+
+/* Base style for all TOC items to remove default borders if necessary */
+#TOC .list-group-item {
+  color: black !important;
+  padding: 5px 10px !important; 
+}
+
+/* Level 1: Main Headers (#) */
+.tocify-header > .tocify-item {
+  font-size: 14px !important;
+  font-weight: bold !important;
+  padding-left: 10px !important;
+}
+
+/* Level 2: Subheaders (##) */
+.tocify-subheader > .tocify-item {
+  font-size: 13px !important;
+  font-weight: normal !important;
+  padding-left: 20px !important;
+}
+
+/* Level 3: Sub-subheaders (###) */
+.tocify-subheader > .tocify-subheader > .tocify-item {
+  font-size: 12px !important;
+  font-weight: normal !important;
+  color: #555555 !important;
+  padding-left: 35px !important; 
+}
+
+/* Active item state settings */
+#TOC .list-group-item.active,
+#TOC .list-group-item.active:hover,
+#TOC .list-group-item.active:focus {
+  background-color: #2980B9 !important;
+  border-color: #2980B9 !important;
+  color: white !important;
+}
+
+/* Inherit white color for sub-levels when they are active */
+.tocify-subheader > .tocify-subheader > .tocify-item.active {
+  color: white !important;
+}
+
+a {
+  color: #2980B9;
+}
+</style>
+
+**Overview**  
+
+This document presents a pathway enrichment analysis of proteomics data from U2OS cell lines expressing different ALS-associated mutations: **hnRNPA2**, **PR97**, and **TDP43**. 
+
+The following pipeline automatically loads the datasets, ranks the biological pathways based on their Normalized Enrichment Score (NES), and extracts the top 5 most significantly enriched pathways for each mutation. Finally, it generates customized heatmaps to visually compare the key biological processes altered across these experimental groups.
+
+# Data loading
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+
+#R Packages
+library(readxl)
+library(dplyr)
+library(ggplot2)
+library(patchwork)
+library(fgsea)
+library(stringr)
+
+proteomics_dir = "/home/guvega/Documents/ANABEL/PAPER ALS/Pathways_Proteomica/"
+```
+
+```{r, echo=TRUE, message=FALSE, warning=FALSE}
+#Read the datasets
+read_all_sheets = function(file_path) {
+  sheets = excel_sheets(file_path)
+  data_list = lapply(sheets, function(sheet) read_excel(file_path, sheet = sheet))
+  names(data_list) = sheets
+  return(data_list)
+}
+
+#hnRNPA2 Data
+file_hnRNPA2 = paste0(proteomics_dir, "Pathways_hnRNPA2_Proteo.xlsx")
+Pathways_hnRNPA2_Proteo = read_all_sheets(file_hnRNPA2)
+
+#PR97 Data
+file_PR97 = paste0(proteomics_dir, "Pathways_PR97_Proteo.xlsx")
+Pathways_PR97_Proteo = read_all_sheets(file_PR97)
+
+#TDP43 Data
+file_TDP43 = paste0(proteomics_dir, "Pathways_TDP43_Proteo.xlsx")
+Pathways_TDP43_Proteo = read_all_sheets(file_TDP43)
+```
+
+
+# Pathway plots
+
+```{r}
+###### hnRNPA2 ######
+top_pos_hnRNPA2 = Pathways_hnRNPA2_Proteo$JENSEN_list %>%
+  arrange(desc(NES)) %>% 
+  slice_head(n = 5) %>%
+  mutate(pathway = factor(pathway, levels = rev(unique(pathway))))
+
+top_pos_hnRNPA2$dummy = "NES_color"
+
+n_x_hn = length(unique(top_pos_hnRNPA2$dummy))
+n_y_hn = length(unique(top_pos_hnRNPA2$pathway))
+
+p_hnRNPA2 = ggplot(top_pos_hnRNPA2,
+                   aes(x = dummy, y = pathway, fill = NES)) +
+  geom_tile(color = "black", width = 0.9, height = 0.9) +
+  scale_fill_gradient(low = "white", high = "red3",
+                      name = "NES",
+                      limits = c(1, 2),
+                      breaks = c(1, 1.5, 2),
+                      guide = guide_colorbar(
+                        title.position = "top",
+                        title.hjust = 0.5
+                      )) +
+  labs(title = "hnRNPA2", x = "", y = "") +
+  theme_minimal(base_size = 14) +
+  theme(
+    aspect.ratio = n_y_hn / n_x_hn, 
+    panel.grid = element_blank(),
+    axis.text.y = element_text(face = "bold", size = 10, color = "black"),
+    axis.text.x = element_blank(),
+    axis.ticks.x = element_blank(),
+    legend.position = "top",
+    legend.direction = "horizontal",
+    legend.key.width = unit(0.5, "cm"),
+    legend.title = element_text(size = 12)
+  )
+
+
+###### TDP43 ######
+top_pos_TDP43 = Pathways_TDP43_Proteo$JENSEN_list %>%
+  arrange(desc(NES)) %>% 
+  slice_head(n = 5) %>%
+  mutate(pathway = factor(pathway, levels = rev(unique(pathway))))
+
+top_pos_TDP43$dummy = "NES_color"
+
+n_x_tdp = length(unique(top_pos_TDP43$dummy))
+n_y_tdp = length(unique(top_pos_TDP43$pathway))
+
+p_TDP43 = ggplot(top_pos_TDP43,
+                  aes(x = dummy, y = pathway, fill = NES)) +
+  geom_tile(color = "black", width = 0.9, height = 0.9) +
+  scale_fill_gradient(low = "white", high = "red3",
+                      name = "NES",
+                      limits = c(1.2, 1.5),
+                      breaks = c(1.2, 1.35, 1.5),
+                      guide = guide_colorbar(
+                        title.position = "top",
+                        title.hjust = 0.5
+                      )) +
+  labs(title = "TDP43", x = "", y = "") +
+  theme_minimal(base_size = 14) +
+  theme(
+    aspect.ratio = n_y_tdp / n_x_tdp,
+    panel.grid = element_blank(),
+    axis.text.y = element_text(face = "bold", size = 10, color = "black"),
+    axis.text.x = element_blank(),
+    axis.ticks.x = element_blank(),
+    legend.position = "top",
+    legend.direction = "horizontal",
+    legend.key.width = unit(0.5, "cm"),
+    legend.title = element_text(size = 12)
+  )
+
+
+###### PR97 ######
+top_pos_PR97 = Pathways_PR97_Proteo$JENSEN_list %>%
+  arrange(desc(NES)) %>% 
+  slice_head(n = 5) %>%
+  mutate(pathway = factor(pathway, levels = rev(unique(pathway))))
+
+top_pos_PR97$dummy = "NES_color"
+
+n_x_pr = length(unique(top_pos_PR97$dummy))
+n_y_pr = length(unique(top_pos_PR97$pathway))
+
+p_PR97 = ggplot(top_pos_PR97,
+                 aes(x = dummy, y = pathway, fill = NES)) +
+  geom_tile(color = "black", width = 0.9, height = 0.9) +
+  scale_fill_gradient(low = "white", high = "red3",
+                      name = "NES",
+                      limits = c(2, 3),
+                      breaks = c(2, 2.5, 3),
+                      guide = guide_colorbar(
+                        title.position = "top",
+                        title.hjust = 0.5
+                      )) +
+  labs(title = "PR97", x = "", y = "") +
+  theme_minimal(base_size = 14) +
+  theme(
+    aspect.ratio = n_y_pr / n_x_pr,
+    panel.grid = element_blank(),
+    axis.text.y = element_text(face = "bold", size = 10, color = "black"),
+    axis.text.x = element_blank(),
+    axis.ticks.x = element_blank(),
+    legend.position = "top",
+    legend.direction = "horizontal",
+    legend.key.width = unit(0.5, "cm"),
+    legend.title = element_text(size = 12)
+  )
+
+
+#Plots
+p_TDP43 
+p_PR97
+p_hnRNPA2
+```
