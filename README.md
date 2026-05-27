@@ -13,8 +13,8 @@
 <table style="width: 100%; margin-bottom: 20px;">
   <thead>
     <tr>
-      <th>Dataset / Tissue</th>
-      <th>Analysis Focus</th>
+      <th>Dataset</th>
+      <th>Analysis focus</th>
       <th style="text-align:center;">Code Link</th>
     </tr>
   </thead>
@@ -38,7 +38,7 @@
 <br>
 
 **Ribosomopathy**
-| Dataset / Pathology | Code link |
+| Dataset | Code link |
 |-------------------|----------------|
 |  **Diamond-Blackfan Anemia (DBA)** | [View Analysis](https://kplab-coding.github.io/Provisional_ALS_Aging_Paper/Human-Data/DBA%20Patients/DBA_patients.html) |
 
