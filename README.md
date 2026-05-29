@@ -9,6 +9,15 @@
 
 ## 📊 RNA-Seq data
 
+### 🧫 Cell models
+
+| Cell model | Experimental condition | Code link |
+|:---|:---|:---:|
+| **Human U2OS** | BMAA-treated | [View Analysis](#) |
+| **Mouse MEFs** | Rpl11<sup>lox/lox</sup> | [View Analysis](#) |
+
+<br>
+
 ### 👩‍🦱👨‍🦱 Human data
 
 **Amyotrophic Lateral Sclerosis (ALS)**
@@ -44,15 +53,6 @@
 | Dataset | Code link |
 |-------------------|----------------|
 |  **Diamond-Blackfan Anemia (DBA)** | [View Analysis](https://kplab-coding.github.io/Provisional_ALS_Aging_Paper/Human-Data/DBA%20Patients/DBA_patients.html) |
-
-<br>
-
-### 🧫 Cell models
-
-| Cell model | Experimental condition | Code link |
-|:---|:---|:---:|
-| **Human U2OS** | BMAA-treated | [View Analysis](#) |
-| **Mouse MEFs** | Rpl11<sup>lox/lox</sup> | [View Analysis](#) |
 
 <br>
 
