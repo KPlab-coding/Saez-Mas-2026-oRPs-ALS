@@ -1,6 +1,9 @@
 # The accumulation of orphan ribosomal proteins is a hallmark of ALS
-
-> Analysis of newly generated and publicly available datasets to uncover shared molecular programs in ALS and ribosomopathies across multiple experimental models.
+> This repository contains all the code necessary to reproduce the complete bioinformatic analyses presented in this study, including the analysis of newly generated and publicly available datasets to uncover shared molecular programs in ALS and ribosomopathies across multiple experimental models.
+> 
+> **The accumulation of orphan ribosomal proteins is a hallmark of ALS**  
+> Anabel Sáez-Mas, Guillermo de la Vega-Barranco, Amin El-Manchoud, Iván Ventoso, Sara Rodrigo, Vanesa Lafarga, Oscar Fernández-Capetillo  
+> *bioRxiv* 2026. [![bioRxiv](https://img.shields.io/badge/bioRxiv-2026.05.18.725994-b31b1b?style=flat-square&logo=biorxiv)](https://doi.org/10.64898/2026.05.18.725994)
 
 ---
 
@@ -88,11 +91,4 @@
 
 ---
 <br>
-
-
-## 📄 Reference
-
-> **The accumulation of orphan ribosomal proteins is a hallmark of ALS**  
-> Anabel Sáez-Mas, Guillermo de la Vega-Barranco, Amin El-Manchoud, Iván Ventoso, Sara Rodrigo, Vanesa Lafarga, Oscar Fernández-Capetillo  
-> *bioRxiv* 2026. [![bioRxiv](https://img.shields.io/badge/bioRxiv-2026.05.18.725994-b31b1b?style=flat-square&logo=biorxiv)](https://doi.org/10.64898/2026.05.18.725994)
 
