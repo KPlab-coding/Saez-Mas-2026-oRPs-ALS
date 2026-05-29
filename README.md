@@ -7,7 +7,7 @@
 
 ---
 
-## 📂 Data Availability
+## 📂 Data availability
 The datasets generated and analyzed during this study are available at:
 - Bulk RNAseq - GSE327905
 - Mass spectrometry data (Proteomics) - PXD071379
