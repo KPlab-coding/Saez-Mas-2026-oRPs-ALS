@@ -16,7 +16,7 @@ Publicly available datasets used in this study can be accessed at:
 - Bulk RNAseq - NYGC ALS Consortium ([GSE153960](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE153960))
 - Bulk RNAseq - ALS spinal cords ([GSE287256](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE287256))
 - Bulk RNAseq - Blood ALS samples ([GSE234297](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE234297))
-- Bulk RNAseq - DBA lymphoblastoids ([GSE119954](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE119954)).
+- Bulk RNAseq - DBA lymphoblastoids ([GSE119954](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE119954))
 
 <br>
 
