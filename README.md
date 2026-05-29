@@ -105,3 +105,9 @@ Publicly available datasets used in this study can be accessed at:
 ---
 <br>
 
+## 📧 Contact and support
+
+The code in this repository was developed by Guillermo de la Vega Barranco.
+
+For reproducibility issues, please contact the corresponding authors of the manuscript.
+
