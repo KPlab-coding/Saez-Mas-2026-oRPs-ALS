@@ -62,8 +62,8 @@ docs/
 
 | Cell model | Experimental condition | Code link |
 |:---|:---|:---:|
-| **Human U2OS** | BMAA-treated | [View Analysis](#) |
-| **Mouse MEFs** | Rpl11<sup>lox/lox</sup> | [View Analysis](#) |
+| **Human U2OS** | BMAA-treated | [View Analysis](https://kplab-coding.github.io/Saez-Mas-2026-oRPs-ALS/RNA-Seq%20data/Cell%20lines/BMAA%20Toxin/BMAA_GSEA.html) |
+| **Mouse MEFs** | Rpl11<sup>lox/lox</sup> | [View Analysis](https://kplab-coding.github.io/Saez-Mas-2026-oRPs-ALS/RNA-Seq%20data/Cell%20lines/MEFs%20Rpl11/MEFs.html) |
 
 <br>
 
@@ -83,15 +83,15 @@ docs/
     <tr>
       <td rowspan="3" style="vertical-align:middle;"><strong>NYGC ALS Consortium</strong></td>
       <td>1. Covariable selection</td>
-      <td style="text-align:center;"><a href="#">View Analysis</a></td>
+      <td style="text-align:center;"><a href="https://kplab-coding.github.io/Saez-Mas-2026-oRPs-ALS/RNA-Seq%20data/Human%20data/ALS/NYGC%20Covariable%20analysis/CovariableSelection_NYGC.html">View Analysis</a></td>
     </tr>
     <tr>
       <td>2. Ribosome biogenesis analysis</td>
-      <td style="text-align:center;"><a href="#">View Analysis</a></td>
+      <td style="text-align:center;"><a href="https://kplab-coding.github.io/Saez-Mas-2026-oRPs-ALS/RNA-Seq%20data/Human%20data/ALS/RP%20Signature%20ALS/RibosomalSign_GSEA_CervicalCerebellum.html">View Analysis</a></td>
     </tr>
     <tr>
       <td>3. ALS transcriptomic signature</td>
-      <td style="text-align:center;"><a href="#">View Analysis</a></td>
+      <td style="text-align:center;"><a href="https://kplab-coding.github.io/Saez-Mas-2026-oRPs-ALS/RNA-Seq%20data/Human%20data/ALS/ALS%20Signature/ALS_Signature.html">View Analysis</a></td>
     </tr>
   </tbody>
 </table>
@@ -101,7 +101,7 @@ docs/
 **Ribosomopathy**
 | Dataset | Code link |
 |-------------------|----------------|
-|  **Diamond-Blackfan Anemia (DBA)** | [View Analysis](https://kplab-coding.github.io/Provisional_ALS_Aging_Paper/Human-Data/DBA%20Patients/DBA_patients.html) |
+|  **Diamond-Blackfan Anemia (DBA)** | [View Analysis](https://kplab-coding.github.io/Saez-Mas-2026-oRPs-ALS/RNA-Seq%20data/Human%20data/Ribosomopathy/DBA_Volcano_Script.html) |
 
 <br>
 
@@ -126,7 +126,7 @@ docs/
         Pathways from ALS-related mutations
       </td>
       <td rowspan="3" style="text-align:center; vertical-align:middle;">
-        <a href="https://github.com/KPlab-coding/Saez-Mas-2026-oRPs-ALS/tree/main/Proteomics/Proteomics_U2OS_ALS_Mut.html">View Analysis</a>
+        <a href="https://kplab-coding.github.io/Saez-Mas-2026-oRPs-ALS/Proteomics%20data/ALS_mutated_U2OS/Proteomics_U2OS_ALS_Muts.html">View Analysis</a>
       </td>
     </tr>
     <tr>
