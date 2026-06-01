@@ -8,7 +8,7 @@
 ---
 ## 🖥️ Code availability
 
-All R analysis code is publicly available and documented at: [https://tu_usuario.github.io/tu_repositorio](https://tu_usuario.github.io/tu_repositorio)
+All R code is available in this repository. A fully documented version of the analysis can also be found at: [https://tu_usuario.github.io/tu_repositorio](https://tu_usuario.github.io/tu_repositorio)
 
 <br>
 
