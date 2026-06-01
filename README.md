@@ -11,9 +11,10 @@
 All R code is available in this repository. A fully documented version of the analysis can also be found at:  
 [https://kplab-coding.github.io/Saez-Mas-2026-oRPs-ALS/](https://kplab-coding.github.io/Saez-Mas-2026-oRPs-ALS/)
 
+The code associated with this study is archived in Zenodo: [https://zenodo.org/records/20492383](https://zenodo.org/records/20492383)
+
 This project is licensed under the terms of the MIT license.
 
-The code associated with this study is archived in Zenodo: [https://zenodo.org/records/20492383](https://zenodo.org/records/20492383)
 
 <br>
 
