@@ -1,5 +1,5 @@
 # The accumulation of orphan ribosomal proteins is a hallmark of ALS
-> This repository contains all the code necessary to reproduce the complete bioinformatic analyses presented in this study, including the analysis of newly generated and publicly available datasets to uncover shared molecular programs in ALS and ribosomopathies across multiple experimental models.
+> This repository contains the source code, rendered HTML outputs, and documentation required to reproduce the bioinformatic analyses presented in this study. A fully documented version of the analysis is also available via GitHub Pages. The MEFs Rpl11 analysis is provided as a demo/example workflow.
 > 
 > **The accumulation of orphan ribosomal proteins is a hallmark of ALS**  
 > Anabel Sáez-Mas, Guillermo de la Vega-Barranco, Amin El-Manchoud, Iván Ventoso, Sara Rodrigo, Vanesa Lafarga, Oscar Fernández-Capetillo  
