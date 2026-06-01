@@ -6,6 +6,11 @@
 > *bioRxiv* 2026. [![bioRxiv](https://img.shields.io/badge/bioRxiv-2026.05.18.725994-b31b1b?style=flat-square&logo=biorxiv)](https://doi.org/10.64898/2026.05.18.725994)
 
 ---
+## 🖥️ Code availability
+
+All R analysis code is publicly available and documented at: [https://tu_usuario.github.io/tu_repositorio](https://tu_usuario.github.io/tu_repositorio)
+
+<br>
 
 ## 📂 Data availability
 The datasets generated and analyzed during this study are available at:
