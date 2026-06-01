@@ -8,7 +8,8 @@
 ---
 ## 🖥️ Code availability
 
-All R code is available in this repository. A fully documented version of the analysis can also be found at: [https://kplab-coding.github.io/Saez-Mas-2026-oRPs-ALS/](https://kplab-coding.github.io/Saez-Mas-2026-oRPs-ALS/)
+All R code is available in this repository. A fully documented version of the analysis can also be found at:  
+[https://kplab-coding.github.io/Saez-Mas-2026-oRPs-ALS/](https://kplab-coding.github.io/Saez-Mas-2026-oRPs-ALS/)
 
 <br>
 
