@@ -13,8 +13,6 @@ All R code is available in this repository. A fully documented version of the an
 
 This project is licensed under the terms of the MIT license.
 
-The code is available in this GitHub repository and archived in Zenodo under DOI: [DOI_here]().
-
 <br>
 
 ## 📂 Data availability
