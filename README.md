@@ -56,6 +56,12 @@ docs/
 ```
 <br>
 
+## 📦 System requirements
+
+The required R packages and dependencies are listed in: [SystemRequirements.md](https://github.com/KPlab-coding/Saez-Mas-2026-oRPs-ALS/blob/main/SystemRequirements.md)
+
+<br>
+
 ## 📊 RNA-Seq data
 
 ### 🧫 Cell models
