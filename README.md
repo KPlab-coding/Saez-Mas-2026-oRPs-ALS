@@ -13,6 +13,8 @@ All R code is available in this repository. A fully documented version of the an
 
 This project is licensed under the terms of the MIT license.
 
+The code associated with this study is archived in Zenodo: [https://zenodo.org/records/20492383](https://zenodo.org/records/20492383)
+
 <br>
 
 ## 📂 Data availability
