@@ -26,6 +26,36 @@ Publicly available datasets used in this study can be accessed at:
 
 <br>
 
+## Repository structure 
+```text
+docs/
+├── index.html
+├── Proteomics data/
+│   └── ALS_mutated_U2OS/
+│       ├── Proteomics_U2OS_ALS_Muts.html
+│       ├── Proteomics_U2OS_ALS_Muts.Rmd
+│       └── Proteomics_U2OS_ALS_Muts.R
+└── RNA-Seq data/
+    ├── Cell lines/
+    │   ├── BMAA Toxin/
+    │   │   ├── BMAA_GSEA.html
+    │   │   └── BMAA_GSEA.Rmd
+    │   └── MEFs Rpl11/
+    │       ├── MEFs.html
+    │       └── MEFs.Rmd
+    └── Human data/
+        ├── ALS/
+        │   └── RP Signature ALS/
+        │       ├── RibosomalSign_GSEA_CervicalCerebellum.html
+        │       ├── RibosomalSign_GSEA_CervicalCerebellum.Rmd
+        │       └── RibosomalSign_GSEA_CervicalCerebellum.R
+        └── Ribosomopathy/
+            ├── DBA_Volcano_Script.html
+            ├── DBA_Volcano_Script.Rmd
+            └── DBA_Volcano_Script.R
+```
+<br>
+
 ## 📊 RNA-Seq data
 
 ### 🧫 Cell models
