@@ -14,8 +14,8 @@ All R code is available in this repository. A fully documented version of the an
 
 ## 📂 Data availability
 The datasets generated and analyzed during this study are available at:
-- Bulk RNAseq - GSE327905
-- Mass spectrometry data (Proteomics) - PXD071379
+- Bulk RNAseq - ([GSE327905](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE327905))
+- Mass spectrometry data (Proteomics) - ([PXD071379](https://www.ebi.ac.uk/pride/archive?keyword=PXD071379))
 
 Publicly available datasets used in this study can be accessed at:
 - Bulk RNAseq - NYGC ALS Consortium ([GSE153960](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE153960))
