@@ -44,10 +44,12 @@ docs/
     ├── Cell lines/
     │   ├── BMAA Toxin/
     │   │   ├── BMAA_GSEA.html
-    │   │   └── BMAA_GSEA.Rmd
+    │   │   ├── BMAA_GSEA.Rmd
+    │   │   └── BMAA_GSEA.R
     │   └── MEFs Rpl11/
     │       ├── MEFs.html
-    │       └── MEFs.Rmd
+    │       ├── MEFs.Rmd
+    │       └── MEFs.R
     └── Human data/
         ├── ALS/
         │   └── RP Signature ALS/
