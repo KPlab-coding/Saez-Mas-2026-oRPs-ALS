@@ -19,16 +19,27 @@ This project is licensed under the terms of the MIT license.
 <br>
 
 ## 📂 Data availability
-The datasets generated and analyzed during this study are available at:
-- Bulk RNAseq - ([GSE327905](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE327905))
-- Mass spectrometry data (Proteomics) - ([PXD071379](https://www.ebi.ac.uk/pride/archive?keyword=PXD071379))
 
-Publicly available datasets used in this study can be accessed at:
-- Bulk RNAseq - NYGC ALS Consortium ([GSE153960](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE153960))
-- Bulk RNAseq - ALS spinal cords ([GSE287256](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE287256))
-- Bulk RNAseq - Blood ALS samples ([GSE234297](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE234297))
-- Bulk RNAseq - DBA lymphoblastoids ([GSE119954](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE119954))
+**Datasets generated in this study**
 
+| Data type | Accession |
+|---|---|
+| Bulk RNA-seq | [GSE327905](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE327905) |
+| Proteomics (mass spectrometry) | [PXD071379](https://www.ebi.ac.uk/pride/archive?keyword=PXD071379) |
+
+**Publicly available datasets**
+
+| Data type | Species | Sample | Accession |
+|---|---|---|---|
+| Bulk RNA-seq | Human | NYGC ALS Consortium | [GSE153960](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE153960) |
+| Bulk RNA-seq | Human | ALS spinal cord | [GSE287256](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE287256) |
+| Bulk RNA-seq | Human | ALS blood | [GSE234297](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE234297) |
+| Bulk RNA-seq | Human | DBA lymphoblastoid cell lines | [GSE119954](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE119954) |
+| Proteomics | Human | ALS spinal cord | [Feneberg et al., 2025](https://doi.org/10.1186/s40478-025-02084-y) (Supplementary Material 3) |
+| Bulk RNA-seq | Mouse | SOD1<sup>G93A</sup> spinal cord | [GSE43879](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE43879) |
+| Bulk RNA-seq | Mouse | SOD1<sup>G85R</sup> lumbar spinal cord motor neuron bodies | [GSE38820](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE38820) |
+| snRNA-seq | Mouse | SOD1<sup>G93A</sup> spinal cord alpha motor neurons | [GSE306676](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE306676) |
+  
 <br>
 
 ## Repository structure 
