@@ -46,31 +46,15 @@ This project is licensed under the terms of the MIT license.
 ```text
 docs/
 ├── index.html
-├── Proteomics data/
-│   └── ALS_mutated_U2OS/
-│       ├── Proteomics_U2OS_ALS_Muts.html
-│       ├── Proteomics_U2OS_ALS_Muts.Rmd
-│       └── Proteomics_U2OS_ALS_Muts.R
-└── RNA-Seq data/
-    ├── Cell lines/
-    │   ├── BMAA Toxin/
-    │   │   ├── BMAA_GSEA.html
-    │   │   ├── BMAA_GSEA.Rmd
-    │   │   └── BMAA_GSEA.R
-    │   └── MEFs Rpl11/
-    │       ├── MEFs.html
-    │       ├── MEFs.Rmd
-    │       └── MEFs.R
-    └── Human data/
-        ├── ALS/
-        │   └── RP Signature ALS/
-        │       ├── RibosomalSign_GSEA_CervicalCerebellum.html
-        │       ├── RibosomalSign_GSEA_CervicalCerebellum.Rmd
-        │       └── RibosomalSign_GSEA_CervicalCerebellum.R
-        └── Ribosomopathy/
-            ├── DBA_Volcano_Script.html
-            ├── DBA_Volcano_Script.Rmd
-            └── DBA_Volcano_Script.R
+└── Figure5/
+    ├── Bulk RNA-Seq (Fig 5B-C)/
+    │   ├── SOD1_Bulk_RNAseq.html
+    │   ├── SOD1_Bulk_RNAseq.Rmd
+    │   └── SOD1_Bulk_RNAseq.R
+    └── snRNA-Seq (Fig 5D-J)/
+        ├── SOD1_snRNAseq_AlphaMNs.html
+        ├── SOD1_snRNAseq_AlphaMNs.Rmd
+        └── SOD1_snRNAseq_AlphaMNs.R
 ```
 <br>
 
@@ -80,87 +64,14 @@ The required R packages and dependencies are listed in: [SystemRequirements.md](
 
 <br>
 
-## 📊 RNA-Seq data
+## 📊 Analyses by figure
 
-### 🧫 Cell models
+### 🐭 Figure 5 · SOD1 mutant mice
 
-| Cell model | Experimental condition | Code link |
-|:---|:---|:---:|
-| **Human U2OS** | BMAA-treated | [View Analysis](https://kplab-coding.github.io/Saez-Mas-2026-oRPs-ALS/RNA-Seq%20data/Cell%20lines/BMAA%20Toxin/BMAA_GSEA.html) |
-| **Mouse MEFs** | Rpl11<sup>lox/lox</sup> | [View Analysis](https://kplab-coding.github.io/Saez-Mas-2026-oRPs-ALS/RNA-Seq%20data/Cell%20lines/MEFs%20Rpl11/MEFs.html) |
-
-<br>
-
-### 👩‍🦱👨‍🦱 Human data
-
-**Amyotrophic Lateral Sclerosis (ALS)**
-
-<table style="width: 100%; margin-bottom: 20px;">
-  <thead>
-    <tr>
-      <th>Dataset</th>
-      <th>Analysis focus</th>
-      <th style="text-align:center;">Code Link</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td rowspan="3" style="vertical-align:middle;"><strong>NYGC ALS Consortium</strong></td>
-      <td>1. Covariable selection</td>
-      <td style="text-align:center;"><a href="https://kplab-coding.github.io/Saez-Mas-2026-oRPs-ALS/RNA-Seq%20data/Human%20data/ALS/NYGC%20Covariable%20analysis/CovariableSelection_NYGC.html">View Analysis</a></td>
-    </tr>
-    <tr>
-      <td>2. Ribosome biogenesis analysis</td>
-      <td style="text-align:center;"><a href="https://kplab-coding.github.io/Saez-Mas-2026-oRPs-ALS/RNA-Seq%20data/Human%20data/ALS/RP%20Signature%20ALS/RibosomalSign_GSEA_CervicalCerebellum.html">View Analysis</a></td>
-    </tr>
-    <tr>
-      <td>3. ALS transcriptomic signature</td>
-      <td style="text-align:center;"><a href="https://kplab-coding.github.io/Saez-Mas-2026-oRPs-ALS/RNA-Seq%20data/Human%20data/ALS/ALS%20Signature/ALS_Signature.html">View Analysis</a></td>
-    </tr>
-  </tbody>
-</table>
-
-<br>
-
-**Ribosomopathy**
-| Dataset | Code link |
-|-------------------|----------------|
-|  **Diamond-Blackfan Anemia (DBA)** | [View Analysis](https://kplab-coding.github.io/Saez-Mas-2026-oRPs-ALS/RNA-Seq%20data/Human%20data/Ribosomopathy/DBA_Volcano_Script.html) |
-
-<br>
-
----
-
-## ⚗️ Proteomics data
-
-### 🧫 Cell lines
-
-<table>
-  <thead>
-    <tr>
-      <th>Cell model</th>
-      <th>Analysis focus</th>
-      <th>Code link</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>TDP43 mutation</strong> (U2OS)</td>
-      <td rowspan="3" style="text-align:center; vertical-align:middle;">
-        Pathways from ALS-related mutations
-      </td>
-      <td rowspan="3" style="text-align:center; vertical-align:middle;">
-        <a href="https://kplab-coding.github.io/Saez-Mas-2026-oRPs-ALS/Proteomics%20data/ALS_mutated_U2OS/Proteomics_U2OS_ALS_Muts.html">View Analysis</a>
-      </td>
-    </tr>
-    <tr>
-      <td><strong>hnRNPA2 mutation</strong> (U2OS)</td>
-    </tr>
-    <tr>
-      <td><strong>(PR)<sub>97</sub> mutation</strong> (U2OS)</td>
-    </tr>
-  </tbody>
-</table>
+| Panels | Data type | Dataset | Code link |
+|:---|:---|:---|:---:|
+| **Fig 5B–C** | Bulk RNA-seq | SOD1<sup>G93A</sup> spinal cord (GSE43879) and SOD1<sup>G85R</sup> motor neurons (GSE38820) | [View Analysis](https://kplab-coding.github.io/Saez-Mas-2026-oRPs-ALS/Figure5/Bulk%20RNA-Seq%20%28Fig%205B-C%29/SOD1_Bulk_RNAseq.html) |
+| **Fig 5D–J** | snRNA-seq | SOD1<sup>G93A</sup> alpha motor neurons (GSE306676) | [View Analysis](https://kplab-coding.github.io/Saez-Mas-2026-oRPs-ALS/Figure5/snRNA-Seq%20%28Fig%205D-J%29/SOD1_snRNAseq_AlphaMNs.html) |
 
 ---
 <br>
@@ -170,4 +81,3 @@ The required R packages and dependencies are listed in: [SystemRequirements.md](
 The code in this repository was developed by Guillermo de la Vega Barranco.
 
 For reproducibility issues, please contact the corresponding authors of the manuscript.
-
